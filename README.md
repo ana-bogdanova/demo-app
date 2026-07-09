@@ -9,7 +9,8 @@ Interactive walkthrough prototype for our Toronto Hydro RFP bid defense on **202
 - `CLAUDE.md` — how Claude Code works on this repo
 - `docs/PRD.md` — product requirements (locked 2026-07-09)
 - `docs/DESIGN.md` — visual identity, IA, tokens (source of truth for `tailwind.config.js`)
-- `docs/BUILDPLAN.md` — phased build plan; **current phase: Phase 1 → Phase 2**
+- `docs/BUILDPLAN.md` — phased build plan; **current phase: Phase 4 (polish + dress rehearsal)**
+- `docs/rfp-checklist.md` — RFP "Vendors shall" bullets ↔ visible screen mapping + 4-minute walkthrough script
 - `docs/rfp/hydro-toronto-rfp.md` — the RFP we're responding to
 
 ## Getting started (local)
@@ -35,6 +36,14 @@ npm run deploy       # runs vite build then wrangler deploy
 
 🔗 **Preview URL:** https://th-evlm-demo.mail-for-anastasia.workers.dev
 
+📼 **Fallback walkthrough video:** _TBD_ — recorded during Day-4 dress rehearsal (2026-07-12). Kept locally in case of Wi-Fi drop on defense day (PRD §7 risk #5).
+
+## Defense-day operator notes
+
+- The `Host` chrome around the phone frame carries a small variant toggle (top-right) plus a **`V` hotkey** that cycles iOS → Android → Both. Use "Both" only for the "iOS AND Android" reveal moment — do not drive flows in side-by-side view, the two frames maintain independent state.
+- Read `docs/rfp-checklist.md` before rehearsal. Steps 1–5 are the flagship arc; drop 9 first if time-boxed.
+- State persists in `localStorage` under `th-evlm.v1`. To reset the demo between run-throughs, run `localStorage.clear()` in devtools or open a private-mode tab.
+
 ## Stack
 
 - **React 18 + TypeScript + Vite** — client SPA
@@ -49,7 +58,7 @@ npm run deploy       # runs vite build then wrangler deploy
 
 - ✅ **Phase 0 — Scaffolding** — Vite/React/TS/Tailwind/Wrangler bootstrapped; smoke test green; first `wrangler deploy` live.
 - ✅ **Phase 1 — Shell + Toronto Hydro chrome** — all 10 DESIGN §2 routes reachable inside `PhoneFrame` (`ios` / `android` / `side-by-side`); real Toronto Hydro logo in Home header; yellow-indicator bottom tab bar; 17 shell tests green.
-- ⏳ Phase 2 — Tier A flagship arc
-- ⏳ Phase 3 — Tier B semi-interactive + Tier C static
-- ⏳ Phase 4 — Polish + dress rehearsal
+- ✅ **Phase 2 — Tier A flagship arc** — connected-devices → DR events → opt-out → manual curtailment → behavioural confirm/decline → Settings participation level + withdraw consent, all interactive with `localStorage` persistence; 4 Tier A smoke tests green.
+- ✅ **Phase 3 — Tier B semi-interactive + Tier C static** — real dashboard hero (SoC / power / next event / auto-throttle / incentive summary), power-history chart, notifications inbox with mark-read, incentive ledger tabs, support form + confirmation, feedback survey + thank-you, FAQ Disclosure list; 4 Tier B smoke tests green.
+- ⏳ **Phase 4 — Polish + dress rehearsal** — Framer Motion page transitions, `Host` variant toggle + `V` hotkey, `docs/rfp-checklist.md`. **Remaining:** capture fallback walkthrough recording; run one mock defense end-to-end.
 - ⏳ Phase 5 — Buffer
