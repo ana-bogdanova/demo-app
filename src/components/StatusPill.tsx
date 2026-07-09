@@ -22,7 +22,12 @@ type StatusPillProps = {
 export function StatusPill({ tone, children }: StatusPillProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${toneClasses[tone]}`}
+      // `flex-none` + `whitespace-nowrap` — when the pill sits in a flex row
+      // next to a title column (EventDetail header), the parent's flex
+      // allocation used to squeeze the pill and wrap "In progress" /
+      // "Action taken" onto a second line. Locking width to content forces
+      // the sibling text column to absorb the tightness instead.
+      className={`inline-flex flex-none items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${toneClasses[tone]}`}
     >
       {tone === 'in-progress' && (
         <span
