@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<title>EVLM Mobile App — Mock-up (Home + DR Event detail)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // Tokens copied from docs/DESIGN.md §4 — this is the same config Phase 0 will ship.
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        },
+        colors: {
+          brand:   { DEFAULT: '#005D55', hover: '#007971', tint: '#E8F5F2' },
+          accent:  { DEFAULT: '#EFB02D' },
+          info:    { DEFAULT: '#5AAFE3' },
+          danger:  { DEFAULT: '#DD0000' },
+          ink:     { DEFAULT: '#464646', muted: '#58595B' },
+          line:    { DEFAULT: '#B7B7B7', soft: '#CCCCCC' },
+          surface: { DEFAULT: '#FFFFFF', alt: '#F5F8FA' },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+  /* PhoneFrame — hand-rolled iPhone 15 shell. Real component in DESIGN §3.
+     Content area is exactly 390×844 (iPhone 15 Pro logical resolution, DESIGN §6). */
+  .phone-frame {
+    width: 422px;               /* 390 content + 2×16 bezel */
+    height: 876px;              /* 844 content + 2×16 bezel */
+    background: #0a0a0a;
+    border-radius: 56px;
+    padding: 16px;
+    box-shadow:
+      0 30px 60px -12px rgba(0, 0, 0, 0.35),
+      0 0 0 2px #1f1f1f inset,
+      0 0 0 4px #2a2a2a;
+    position: relative;
+  }
+  .phone-screen {
+    width: 390px;
+    height: 844px;
+    background: #FFFFFF;
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+  }
+  /* Dynamic Island — decorative */
+  .phone-island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 118px;
+    height: 34px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 40;
+  }
+  /* iOS status bar sitting behind the island */
+  .ios-status-bar {
+    height: 54px;
+    padding: 18px 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;                /* white on teal top-nav */
+  }
+  .ios-status-bar.dark-text { color: #000; }
+
+  /* Hides scrollbars on the scrollable app content area */
+  .app-scroll {
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .app-scroll::-webkit-scrollbar { display: none; }
+
+  /* Bottom tab yellow indicator — the signature brand moment (DESIGN §1 pattern #2). */
+  .tab-indicator {
+    height: 3px;
+    width: 28px;
+    background: #EFB02D;
+    border-radius: 2px;
+    margin: 0 auto 6px;
+  }
+
+  /* Simple SVG gauge stroke animations off; static per Tier C (PRD §4). */
+</style>
+</head>
+<body class="bg-[#efe9df] text-ink">
+
+<!-- Host page — outside the phone frames, presenter view (DESIGN §6). -->
+<div class="max-w-7xl mx-auto px-8 py-12">
+
+  <header class="mb-10">
+    <div class="flex items-baseline gap-3 mb-2">
+      <span class="text-xs uppercase tracking-wider text-ink-muted font-medium">Mock-up · v0 · 2026-07-09</span>
+      <span class="text-xs text-ink-muted">/ per DESIGN.md §1 tokens & §2 hero</span>
+    </div>
+    <h1 class="text-3xl font-bold text-ink mb-2">EVLM Customer Mobile App — hero screens</h1>
+    <p class="text-ink-muted max-w-3xl">
+      Home (Dashboard) and DR Event detail rendered inside <code>PhoneFrame variant="ios"</code>.
+      Colours, radii, and patterns come straight from <code>docs/DESIGN.md</code>; sample data satisfies
+      PRD §4 Must items #1, #4, #5, and #7. This is a static mock — no interactions wired.
+    </p>
+  </header>
+
+  <div class="flex flex-wrap gap-12 justify-center items-start">
+
+    <!-- ============================================================= -->
+    <!-- SCREEN 1 — HOME / DASHBOARD                                    -->
+    <!-- Hero screen. In 3 seconds must show: enrolled+connected,       -->
+    <!-- equipment doing something, imminent DR event, earning summary. -->
+    <!-- ============================================================= -->
+    <figure class="flex flex-col items-center">
+      <div class="phone-frame">
+        <div class="phone-island"></div>
+        <div class="phone-screen">
+
+          <!-- Home has NO TopNavBar per DESIGN §2 IA. Instead a soft header band with logo + gear. -->
+          <!-- iOS status bar — dark text since Home top area is white. -->
+          <div class="ios-status-bar dark-text">
+            <span>9:41</span>
+            <span class="flex items-center gap-1">
+              <!-- signal / wifi / battery — decorative -->
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4" y="6" width="3" height="6" rx="1"/><rect x="8" y="3" width="3" height="9" rx="1"/><rect x="12" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 4a10 10 0 0114 0M3 7a6 6 0 0110 0M6 10a2 2 0 014 0"/></svg>
+              <svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5"/><rect x="2" y="2" width="19" height="8" rx="1.5" fill="currentColor"/><rect x="23.5" y="3.5" width="1.5" height="5" rx="0.7" fill="currentColor"/></svg>
+            </span>
+          </div>
+
+          <!-- App header — logo left, gear right (opens Menu per DESIGN §2). -->
+          <div class="px-4 pt-3 pb-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <!-- Toronto Hydro star mark, simplified inline SVG. Real logo swap: DESIGN §1 logo policy. -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2 L19 13 L30 13 L21 20 L24 30 L16 24 L8 30 L11 20 L2 13 L13 13 Z" fill="#EFB02D"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-brand font-bold text-base tracking-tight">Toronto Hydro</div>
+                <div class="text-[10px] uppercase tracking-widest text-ink-muted font-medium">EV Load Management</div>
+              </div>
+            </div>
+            <button class="w-10 h-10 rounded-full hover:bg-brand-tint flex items-center justify-center" aria-label="Menu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            </button>
+          </div>
+
+          <!-- Scrollable content -->
+          <div class="app-scroll px-4 pb-[100px]" style="height: calc(844px - 54px - 76px - 88px);">
+
+            <!-- Greeting -->
+            <div class="mb-4">
+              <div class="text-xs uppercase tracking-wide font-medium text-ink-muted mb-0.5">Good evening</div>
+              <div class="text-2xl font-bold text-ink leading-tight">Alex M.</div>
+            </div>
+
+            <!-- Next DR Event — flagship card. Highest visual priority per DESIGN §2 hero item #3. -->
+            <a class="block rounded-lg bg-brand text-white p-4 mb-6 shadow-sm active:bg-brand-hover">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] uppercase tracking-wide font-semibold text-accent">Upcoming DR event</span>
+                <span class="text-xs text-white/80">Tonight</span>
+              </div>
+              <div class="text-lg font-semibold leading-snug mb-1">Peak Demand Event · 6:00–8:00 PM</div>
+              <div class="text-sm text-white/85 mb-3">We'll pause your charging automatically. Est. incentive $3.50.</div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-xs bg-white/15 rounded-full px-2.5 py-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  Starts in 2h 19m
+                </span>
+                <span class="inline-flex items-center text-sm font-medium">
+                  View details
+                  <svg class="ml-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- Section label -->
+            <div class="text-xs uppercase tracking-wide font-medium text-ink-muted mb-2">Your equipment</div>
+
+            <!-- EV card — SOC + power. Satisfies Must #1 + #13 (SOC source disclosure). -->
+            <div class="rounded-lg bg-surface border border-line-soft p-4 mb-3 shadow-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h1.5a1.5 1.5 0 001.5-1.5V11l-2-1-2-5H6l-2 5-2 1v3.5A1.5 1.5 0 003.5 16H5"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-semibold text-ink truncate">2024 Ford Mustang Mach-E</div>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-medium text-brand">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>Connected
+                    </span>
+                  </div>
+                  <div class="text-xs text-ink-muted mb-3">Source: OEM telematics · updated 3 min ago</div>
+                  <div class="flex items-end gap-4">
+                    <!-- Simple SVG arc gauge — SoCGauge component (DESIGN §3 custom #8) -->
+                    <div class="relative w-16 h-16 flex-shrink-0">
+                      <svg width="64" height="64" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="none" stroke="#E8F5F2" stroke-width="6"/>
+                        <circle cx="32" cy="32" r="26" fill="none" stroke="#005D55" stroke-width="6"
+                                stroke-linecap="round"
+                                stroke-dasharray="163.36"
+                                stroke-dashoffset="45.74"
+                                transform="rotate(-90 32 32)"/>
+                      </svg>
+                      <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-base font-bold text-ink">72%</span>
+                      </div>
+                    </div>
+                    <div class="pb-1">
+                      <div class="text-xs uppercase tracking-wide text-ink-muted font-medium">Charging</div>
+                      <div class="text-xl font-bold text-ink leading-none">6.4 <span class="text-sm font-medium text-ink-muted">kW</span></div>
+                      <div class="text-xs text-ink-muted mt-1">~1h 20m to full</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EVSE card -->
+            <div class="rounded-lg bg-surface border border-line-soft p-4 mb-6 shadow-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 8h4M10 12h4M10 16h4"/></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-semibold text-ink">ChargePoint Home Flex</div>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-medium text-brand">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>Online
+                    </span>
+                  </div>
+                  <div class="text-xs text-ink-muted">Level 2 · 48 A · Garage</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B7B7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+
+            <!-- Incentive summary — hero item #4 (DESIGN §2). Links to Incentives tab. -->
+            <div class="text-xs uppercase tracking-wide font-medium text-ink-muted mb-2">This month</div>
+            <a class="flex items-center justify-between rounded-lg bg-brand-tint p-4 mb-4 active:bg-[#d9ede8]">
+              <div>
+                <div class="text-2xl font-bold text-brand leading-tight">$14.20</div>
+                <div class="text-xs text-ink-muted">Pending incentive · 3 events this month</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+
+            <!-- Recent activity (Tier C, static) -->
+            <div class="text-xs uppercase tracking-wide font-medium text-ink-muted mb-2">Recent activity</div>
+            <div class="rounded-lg bg-surface border border-line-soft overflow-hidden">
+              <div class="flex items-center gap-3 p-3 border-b border-line-soft">
+                <div class="w-9 h-9 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-medium text-ink">Off-peak charge complete</div>
+                  <div class="text-xs text-ink-muted">Yesterday · added 42 kWh</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3">
+                <div class="w-9 h-9 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-medium text-ink">Incentive earned · $4.85</div>
+                  <div class="text-xs text-ink-muted">Sun 5 Jul · DR event participation</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BottomTabBar — the signature brand moment (DESIGN §7 risk #1). -->
+          <nav class="absolute bottom-0 inset-x-0 bg-brand" style="height: 88px;">
+            <div class="grid grid-cols-4 h-full pt-1.5 pb-6">
+              <!-- Home — active -->
+              <button class="flex flex-col items-center justify-start">
+                <div class="tab-indicator"></div>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+                <span class="text-[11px] font-semibold text-accent mt-1">Home</span>
+              </button>
+              <button class="flex flex-col items-center justify-start pt-[9px]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span class="text-[11px] font-medium text-white mt-1">Events</span>
+              </button>
+              <button class="flex flex-col items-center justify-start pt-[9px]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                <span class="text-[11px] font-medium text-white mt-1">Incentives</span>
+              </button>
+              <button class="flex flex-col items-center justify-start pt-[9px]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
+                <span class="text-[11px] font-medium text-white mt-1">Alerts</span>
+              </button>
+            </div>
+            <!-- iOS home indicator -->
+            <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/60 rounded-full"></div>
+          </nav>
+
+        </div>
+      </div>
+      <figcaption class="mt-4 text-center">
+        <div class="text-sm font-semibold text-ink">Home / Dashboard</div>
+        <div class="text-xs text-ink-muted mt-0.5">Hero screen · PRD Must #1, #4, #7, #13</div>
+      </figcaption>
+    </figure>
+
+
+    <!-- ============================================================= -->
+    <!-- SCREEN 2 — DR EVENT DETAIL                                    -->
+    <!-- Flagship arc drill-down. Contains opt-out + manual curtailment. -->
+    <!-- ============================================================= -->
+    <figure class="flex flex-col items-center">
+      <div class="phone-frame">
+        <div class="phone-island"></div>
+        <div class="phone-screen">
+
+          <!-- iOS status bar — white text since TopNavBar is teal. -->
+          <div class="ios-status-bar" style="background: #005D55;">
+            <span>9:41</span>
+            <span class="flex items-center gap-1">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4" y="6" width="3" height="6" rx="1"/><rect x="8" y="3" width="3" height="9" rx="1"/><rect x="12" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 4a10 10 0 0114 0M3 7a6 6 0 0110 0M6 10a2 2 0 014 0"/></svg>
+              <svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5"/><rect x="2" y="2" width="19" height="8" rx="1.5" fill="currentColor"/><rect x="23.5" y="3.5" width="1.5" height="5" rx="0.7" fill="currentColor"/></svg>
+            </span>
+          </div>
+
+          <!-- TopNavBar — solid teal, white title, back chevron (DESIGN §1 pattern #1). -->
+          <div class="bg-brand text-white h-14 px-2 flex items-center justify-between">
+            <button class="w-10 h-10 flex items-center justify-center" aria-label="Back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="text-lg font-semibold">Event Details</div>
+            <button class="w-10 h-10 flex items-center justify-center" aria-label="Share">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            </button>
+          </div>
+
+          <!-- Scrollable content -->
+          <div class="app-scroll pb-[100px]" style="height: calc(844px - 54px - 56px - 88px);">
+
+            <!-- Hero band -->
+            <div class="bg-brand-tint px-4 pt-4 pb-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-brand bg-white rounded-full px-2.5 py-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  Upcoming
+                </span>
+                <span class="text-xs text-ink-muted">Automatic participation</span>
+              </div>
+              <h1 class="text-2xl font-bold text-ink leading-tight mb-1">Peak Demand Event</h1>
+              <div class="text-sm text-ink-muted">Today · 6:00 PM – 8:00 PM &nbsp;·&nbsp; 2 hours</div>
+            </div>
+
+            <!-- Body -->
+            <div class="px-4 pt-5 space-y-6">
+
+              <!-- What will happen -->
+              <section>
+                <div class="text-xs uppercase tracking-wide font-medium text-ink-muted mb-2">What will happen</div>
+                <div class="rounded-lg bg-surface border border-line-soft p-4 shadow-sm">
+                  <p class="text-sm text-ink leading-relaxed">
+                    Toronto Hydro expects high demand on the grid tonight. Your ChargePoint Home Flex will
+                    <strong>pause charging</strong> at 6:00 PM and <strong>auto-resume</strong> at 8:00 PM.
+                    Your Mustang Mach-E will remain plugged in.
+                  </p>
+                </div>
+              </section>
+
+              <!-- Impact + Incentive — two-up -->
+              <section>
+                <div class="text-xs uppercase tracking-wide font-medium text-ink-muted mb-2">Impact on you</div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-surface border border-line-soft p-3 shadow-sm">
+                    <div class="text-[11px] uppercase tracking-wide text-ink-muted font-medium mb-1">Est. delay</div>
+                    <div class="text-xl font-bold text-ink leading-none">+1h 15m</div>
+                    <div class="text-xs text-ink-muted mt-1">to reach 100%</div>
+                  </div>
+                  <div class="rounded-lg bg-brand-tint p-3">
+                    <div class="text-[11px] uppercase tracking-wide text-brand font-semibold mb-1">Est. earning</div>
+                    <div class="text-xl font-bold text-brand leading-none">$3.50</div>
+                    <div class="text-xs text-brand/80 mt-1">credited if you stay in</div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Manual curtailment options — PRD Must #5. -->
+              <section>
+                <div class="text-xs uppercase tracking-wide font-medium text-ink-muted mb-2">Do it your way</div>
+                <div class="rounded-lg bg-surface border border-line-soft overflow-hidden shadow-sm">
+
+                  <button class="w-full flex items-center gap-3 p-3 border-b border-line-soft active:bg-brand-tint">
+                    <div class="w-10 h-10 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                    </div>
+                    <div class="flex-1 text-left">
+                      <div class="text-sm font-medium text-ink">Pause charging now</div>
+                      <div class="text-xs text-ink-muted">Recommended · 2 h</div>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B7B7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+
+                  <button class="w-full flex items-center gap-3 p-3 border-b border-line-soft active:bg-brand-tint">
+                    <div class="w-10 h-10 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    </div>
+                    <div class="flex-1 text-left">
+                      <div class="text-sm font-medium text-ink">Defer start</div>
+                      <div class="text-xs text-ink-muted">Begin charging after 8:00 PM</div>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B7B7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+
+                  <button class="w-full flex items-center gap-3 p-3 active:bg-brand-tint">
+                    <div class="w-10 h-10 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005D55" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+                    </div>
+                    <div class="flex-1 text-left">
+                      <div class="text-sm font-medium text-ink">Shift to off-peak</div>
+                      <div class="text-xs text-ink-muted">Resume between 11 PM – 7 AM</div>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B7B7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+                <p class="text-xs text-ink-muted mt-2 leading-relaxed">
+                  Automatic participation stays on unless you opt out below.
+                </p>
+              </section>
+
+              <!-- Opt-out — PRD Must #4. Secondary button styling (DESIGN §1 pattern #6). -->
+              <section class="pt-1">
+                <button class="w-full border border-danger text-danger font-semibold rounded-md py-3 px-4 active:bg-danger/5">
+                  Opt out of this event
+                </button>
+                <p class="text-[11px] text-ink-muted text-center mt-2 leading-relaxed">
+                  You'll charge normally and earn no incentive for this event.<br>
+                  Opting out won't affect future events.
+                </p>
+              </section>
+
+            </div>
+          </div>
+
+          <!-- BottomTabBar — Events tab active. -->
+          <nav class="absolute bottom-0 inset-x-0 bg-brand" style="height: 88px;">
+            <div class="grid grid-cols-4 h-full pt-1.5 pb-6">
+              <button class="flex flex-col items-center justify-start pt-[9px]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+                <span class="text-[11px] font-medium text-white mt-1">Home</span>
+              </button>
+              <!-- Events — active -->
+              <button class="flex flex-col items-center justify-start">
+                <div class="tab-indicator"></div>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span class="text-[11px] font-semibold text-accent mt-1">Events</span>
+              </button>
+              <button class="flex flex-col items-center justify-start pt-[9px]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                <span class="text-[11px] font-medium text-white mt-1">Incentives</span>
+              </button>
+              <button class="flex flex-col items-center justify-start pt-[9px]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
+                <span class="text-[11px] font-medium text-white mt-1">Alerts</span>
+              </button>
+            </div>
+            <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/60 rounded-full"></div>
+          </nav>
+
+        </div>
+      </div>
+      <figcaption class="mt-4 text-center">
+        <div class="text-sm font-semibold text-ink">DR Event Detail</div>
+        <div class="text-xs text-ink-muted mt-0.5">Flagship drill-down · PRD Must #4, #5</div>
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <!-- Reviewer notes — helps Ana argue with the mock rather than accept it. -->
+  <footer class="max-w-3xl mx-auto mt-16 pt-8 border-t border-line-soft text-sm text-ink-muted space-y-3">
+    <div class="text-xs uppercase tracking-wide font-semibold text-ink">Notes for review</div>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li>Yellow tab indicator (DESIGN §7 risk #1) uses the exact accent <code>#EFB02D</code> at 3&nbsp;px height / 28&nbsp;px width. Argue with the weight if it feels wrong.</li>
+      <li>The Toronto Hydro star mark is a placeholder inline SVG. Real logo swap-in is DESIGN §1 logo policy.</li>
+      <li>Sample data: 2024 Ford Mustang Mach-E, ChargePoint Home Flex, SOC 72%, charging at 6.4&nbsp;kW, $14.20 pending. All plausible utility values; not tied to real telematics.</li>
+      <li>Illustrations gap (DESIGN §7 risk #4) not visible here — no empty states on these two screens.</li>
+      <li>DR event detail omits an <em>overlap-with-behavioural-participation</em> variant. That's the PRD Must #6 flow; would live on the Notification detail screen, not here.</li>
+    </ul>
+  </footer>
+
+</div>
+
+</body>
+</html>

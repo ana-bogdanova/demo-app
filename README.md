@@ -1,0 +1,55 @@
+# Toronto Hydro EVLM Customer Mobile App — Demo Prototype
+
+Interactive walkthrough prototype for our Toronto Hydro RFP bid defense on **2026-07-14**. Client-side React SPA rendered inside a phone-frame overlay, served from Cloudflare Workers Static Assets.
+
+**Not production.** No real APIs, no auth, no persistence beyond `localStorage`. See `docs/PRD.md` for the full scope lock.
+
+## Project docs
+
+- `CLAUDE.md` — how Claude Code works on this repo
+- `docs/PRD.md` — product requirements (locked 2026-07-09)
+- `docs/DESIGN.md` — visual identity, IA, tokens (source of truth for `tailwind.config.js`)
+- `docs/BUILDPLAN.md` — phased build plan; **current phase: Phase 0 → Phase 1**
+- `docs/rfp/hydro-toronto-rfp.md` — the RFP we're responding to
+
+## Getting started (local)
+
+```bash
+npm install
+npm run dev        # vite dev server on http://localhost:5173
+npm test           # smoke tests (vitest, jsdom)
+npm run typecheck  # tsc --noEmit
+npm run build      # -> dist/, ready for wrangler deploy
+```
+
+## Deploying
+
+Assets-only Worker; `wrangler.toml` points at `./dist` with SPA fallback.
+
+```bash
+wrangler login       # once, if not already
+npm run deploy       # runs vite build then wrangler deploy
+```
+
+## Live preview
+
+🔗 **Preview URL:** https://th-evlm-demo.mail-for-anastasia.workers.dev
+
+## Stack
+
+- **React 18 + TypeScript + Vite** — client SPA
+- **Tailwind CSS + Headless UI + Heroicons** — DESIGN §4 tokens
+- **react-router-dom** — client-side routes (SPA fallback in `wrangler.toml`)
+- **Framer Motion** — page transitions (installed Phase 0, used Phase 4)
+- **Recharts** — the one power-history chart
+- **Vitest + @testing-library/react** — smoke tests only (per PRD §6)
+- **Cloudflare Workers Static Assets** — hosting
+
+## Phase status
+
+- ✅ **Phase 0 — Scaffolding** — Vite/React/TS/Tailwind/Wrangler bootstrapped; smoke test green; awaiting first `wrangler deploy`.
+- ⏳ Phase 1 — Shell + Toronto Hydro chrome
+- ⏳ Phase 2 — Tier A flagship arc
+- ⏳ Phase 3 — Tier B semi-interactive + Tier C static
+- ⏳ Phase 4 — Polish + dress rehearsal
+- ⏳ Phase 5 — Buffer
