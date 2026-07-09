@@ -53,6 +53,10 @@ type AppState = {
   // Per-event so a dismissed banner never re-appears mid-demo. Reset by
   // resetBehaviouralDemo() so Ana can re-trigger the flow on stage.
   bannerDismissed: Record<string, boolean>;
+  // Phase 3 additive field — mark-as-read for the notifications inbox.
+  // Additive-only means the defensive merge in load() covers old-schema
+  // payloads without needing a STORAGE_VERSION bump.
+  notificationsRead: Record<string, boolean>;
 };
 
 const defaultState: AppState = {
@@ -62,6 +66,7 @@ const defaultState: AppState = {
   eventOutcomes: {},
   pendingIncentives: [],
   bannerDismissed: {},
+  notificationsRead: {},
 };
 
 type AppStateContextValue = AppState & {
@@ -80,6 +85,8 @@ type AppStateContextValue = AppState & {
   }) => void;
   dismissBanner: (eventId: string) => void;
   resetBehaviouralDemo: (eventId: string) => void;
+  markNotificationRead: (notificationId: string) => void;
+  markAllNotificationsRead: (notificationIds: string[]) => void;
 };
 
 const AppStateContext = createContext<AppStateContextValue | null>(null);
@@ -207,6 +214,20 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             eventOutcomes: nextOutcomes,
             bannerDismissed: nextBanner,
           };
+        }),
+      markNotificationRead: (notificationId) =>
+        setState((s) => ({
+          ...s,
+          notificationsRead: {
+            ...s.notificationsRead,
+            [notificationId]: true,
+          },
+        })),
+      markAllNotificationsRead: (notificationIds) =>
+        setState((s) => {
+          const next = { ...s.notificationsRead };
+          for (const id of notificationIds) next[id] = true;
+          return { ...s, notificationsRead: next };
         }),
     }),
     [state],

@@ -1,7 +1,6 @@
-// User-facing text lives here (CLAUDE.md convention). Phase 2 adds Tier A copy
-// for events, curtailment, behavioural, opt-out, and Settings — Ana reviews
-// Tier B/C copy in one batch mid-Phase-3 (PRD §4 copy authoring plan).
-// Canadian English spelling — enrolment, behaviour, colour — per PRD §2.
+// User-facing text lives here (CLAUDE.md convention). Phase 3 batches the
+// Tier B/C copy for one Ana review pass (PRD §4 copy authoring plan).
+// Canadian English throughout — enrolment, behaviour, colour, kilometre.
 export const strings = {
   screens: {
     home: 'Home',
@@ -48,8 +47,6 @@ export const strings = {
       automatic: 'Automatic (Toronto Hydro dispatched)',
       behavioural: 'Behavioural (notify-only)',
     },
-    // Pill labels — every colour is paired with a text label per DESIGN §5
-    // "colour is never the only signal".
     status: {
       enrolled: 'Enrolled',
       notified: 'Notified',
@@ -151,6 +148,151 @@ export const strings = {
       confirm: 'Yes, withdraw consent',
     },
   },
-  // Placeholder body kept for Phase 3 screens that haven’t landed yet.
+  home: {
+    greetingLead: 'Welcome back,',
+    equipmentSectionLabel: 'Connected equipment',
+    evLabel: 'Vehicle',
+    evseLabel: 'Home charger',
+    socLabel: 'State of charge',
+    // DESIGN §2 hero rubric — "in 3 seconds it must communicate: enrolled,
+    // doing something, event imminent, earning". Copy below carries each beat.
+    socSourceOEM: 'Source: OEM telematics — updated 3 min ago',
+    socSourceEVSE: 'Source: EVSE estimate — updated 3 min ago',
+    currentPowerLabel: 'Current charge power',
+    currentPowerUnit: 'kW',
+    autoThrottleBadge: 'Auto-throttled during DR event',
+    autoThrottleHint:
+      'Toronto Hydro is limiting charge power for the current event. You can opt out from the event screen.',
+    nextEventHeading: 'Next DR event',
+    nextEventInProgress: 'DR event in progress',
+    nextEventNone: 'No upcoming events. We’ll notify you when one is called.',
+    nextEventCta: 'Open event',
+    weeklySectionLabel: 'This week',
+    weeklyTotalLabel: 'Delivered',
+    weeklyTotalUnit: 'kWh',
+    incentiveSummaryPrefix: 'Pending this month',
+    incentiveSummaryCta: 'See ledger',
+  },
+  notifications: {
+    inboxLead: 'All Demand Response, incentive, and charging alerts.',
+    unreadDotLabel: 'Unread',
+    markAllRead: 'Mark all as read',
+    empty: 'You’re all caught up.',
+    categoryLabel: {
+      dr: 'DR event',
+      incentive: 'Incentive',
+      charging: 'Charging',
+    },
+    detailBackToInbox: 'Back to alerts',
+    openSource: {
+      event: 'Open event',
+      incentives: 'Open ledger',
+      home: 'Open dashboard',
+    },
+  },
+  incentives: {
+    lead: 'Earned credits pay out on your next Toronto Hydro bill.',
+    tabs: {
+      earned: 'Earned',
+      pending: 'Pending',
+      paid: 'Paid',
+    },
+    tabTotalPrefix: 'Total',
+    empty: {
+      earned: 'No earned incentives yet. Participate in an event to earn.',
+      pending:
+        'No pending incentives. Take action on an active event to add one.',
+      paid: 'No paid incentives yet. Earned credits appear here after your next bill.',
+    },
+    rowActionLabel: {
+      pause: 'Paused charging',
+      defer: 'Deferred charging',
+      'off-peak-shift': 'Shifted to off-peak',
+      automatic: 'Automatic dispatch',
+      behavioural: 'Behavioural participation',
+    },
+    rowDurationSuffix: 'min',
+    rowOpenEvent: 'Open source event',
+    paidOnPrefix: 'Paid on',
+  },
+  support: {
+    lead: 'Reach Toronto Hydro customer care. We log every request and reply within 2 business days.',
+    categoryLabel: 'What can we help with?',
+    categories: {
+      billing: 'Billing or incentive payout',
+      enrolment: 'Program enrolment',
+      equipment: 'EV or charger equipment',
+      other: 'Something else',
+    },
+    subjectLabel: 'Subject',
+    subjectPlaceholder: 'A short summary',
+    messageLabel: 'Message',
+    messagePlaceholder: 'Add any detail that helps us route your request.',
+    submit: 'Submit request',
+    validationRequired: 'Please fill in every field before submitting.',
+    confirmedTitle: 'Request received',
+    confirmedBody:
+      'Thanks — a Toronto Hydro customer care agent will be in touch within 2 business days.',
+    confirmedTicketPrefix: 'Reference',
+    confirmedNewRequest: 'Send another request',
+  },
+  feedback: {
+    lead: 'Your feedback shapes the program. It takes about a minute.',
+    ratingLabel: 'How would you rate the program overall?',
+    ratingHint: '1 = poor, 5 = excellent',
+    ratingStarLabel: (n: number) => `${n} star${n === 1 ? '' : 's'}`,
+    commentLabel: 'Anything you’d like to add?',
+    commentPlaceholder: 'Optional — one or two sentences is plenty.',
+    submit: 'Submit feedback',
+    validationRequired: 'Please pick a rating before submitting.',
+    thankTitle: 'Thanks for the feedback',
+    thankBody:
+      'Your response is on its way to the Toronto Hydro program team.',
+    thankNewFeedback: 'Send more feedback',
+  },
+  faq: {
+    lead: 'Answers to the questions Toronto Hydro customers ask most often.',
+    items: [
+      {
+        q: 'What is the Demand Response program?',
+        a: 'Toronto Hydro’s Demand Response (DR) program helps balance the grid by asking participating homes to reduce EV charging during short peak-demand windows. In exchange, you earn a bill credit for each event you participate in.',
+      },
+      {
+        q: 'How are incentives calculated?',
+        a: 'Each event has a headline incentive amount. If you participate through automatic dispatch, you earn the full amount. If you take manual action, the incentive scales with how long you pause, defer, or shift charging during the event window.',
+      },
+      {
+        q: 'What’s the difference between Automatic and Behavioural participation?',
+        a: 'Automatic lets Toronto Hydro dispatch your equipment directly during events. Behavioural (notify-only) sends you a notification and you decide whether to participate manually. You can switch levels any time from Settings.',
+      },
+      {
+        q: 'Can I opt out of an event?',
+        a: 'Yes. Open the event in the Events tab and tap “Opt out of this event”. You stay enrolled in the program — you just won’t participate in that specific event.',
+      },
+      {
+        q: 'When are incentives paid?',
+        a: 'Earned incentives move to Paid on your next Toronto Hydro bill and appear as a line-item credit.',
+      },
+      {
+        q: 'Where does the State of Charge reading come from?',
+        a: 'When your EV is connected through OEM telematics, we display the reading directly from your vehicle. If only your EVSE is connected, we estimate SOC from power delivered. The dashboard labels which source is in use.',
+      },
+      {
+        q: 'What if I don’t want to participate anymore?',
+        a: 'Change your participation level to Off in Settings, or withdraw consent to leave the program. Contact customer care through this app to re-enrol at any time.',
+      },
+      {
+        q: 'How does Toronto Hydro send event notifications?',
+        a: 'Notifications appear in the Alerts tab of this app. Optional SMS reminders can be enabled in Settings after verifying your phone number.',
+      },
+    ] as ReadonlyArray<{ q: string; a: string }>,
+  },
+  powerHistory: {
+    heading: 'Charging power history',
+    subheading: 'kWh delivered per day this week',
+    weeklyTotalPrefix: 'Weekly total',
+    weeklyTotalUnit: 'kWh',
+  },
+  // Placeholder body kept for future screens that haven’t landed yet.
   placeholderBody: 'Content lands in a later phase.',
 } as const;

@@ -1,7 +1,6 @@
-// Phase 2 leaves the ledger as a stub. Live curtailments append entries into
-// `appState.pendingIncentives` — that's the interactive part the panel sees.
-// Phase 3 will pre-seed real earned / paid history here alongside the
-// Incentives screen tabs (BUILDPLAN §Phase 3).
+// Phase 3 populates real ledger seed data. Live curtailments still append to
+// `appState.pendingIncentives`; the Incentives screen merges the two lists at
+// render time so both fixture history and demo-time actions show up together.
 import type { CurtailmentAction } from './events';
 
 export type LedgerBucket = 'earned' | 'pending' | 'paid';
@@ -10,9 +9,6 @@ export type IncentiveEntry = {
   id: string;
   eventId: string;
   bucket: LedgerBucket;
-  // Actions come from the flagship arc; the two extra kinds cover past
-  // automatic dispatches and past behavioural confirms so Phase 3 can render
-  // the same shape without a schema change.
   action: CurtailmentAction | 'automatic' | 'behavioural';
   durationMinutes: number | null;
   amountCents: number;
@@ -20,6 +16,54 @@ export type IncentiveEntry = {
   paidAt?: string;
 };
 
-// Deliberately empty in Phase 2. Any UI reading this today falls back to
-// `appState.pendingIncentives`. Phase 3 seeds earned/paid rows here.
-export const seededIncentives: IncentiveEntry[] = [];
+// Seed history: two paid entries so the "Paid" tab isn't empty, one earned
+// (event closed, awaiting payout), one behavioural pending. The eventIds
+// point at past events in the fixture so drill-throughs resolve.
+export const seededIncentives: IncentiveEntry[] = [
+  {
+    id: 'inc-2026-06-28',
+    eventId: 'evt-2026-06-28',
+    bucket: 'paid',
+    action: 'automatic',
+    durationMinutes: 120,
+    amountCents: 500,
+    createdAt: '2026-06-28T19:00:00-04:00',
+    paidAt: '2026-07-01T00:00:00-04:00',
+  },
+  {
+    id: 'inc-2026-06-14',
+    eventId: 'evt-legacy-2026-06-14',
+    bucket: 'paid',
+    action: 'automatic',
+    durationMinutes: 90,
+    amountCents: 375,
+    createdAt: '2026-06-14T18:00:00-04:00',
+    paidAt: '2026-07-01T00:00:00-04:00',
+  },
+  {
+    id: 'inc-2026-07-05',
+    eventId: 'evt-2026-07-05',
+    bucket: 'earned',
+    action: 'automatic',
+    durationMinutes: 120,
+    amountCents: 420,
+    createdAt: '2026-07-05T18:00:00-04:00',
+  },
+  {
+    id: 'inc-2026-07-02',
+    eventId: 'evt-2026-07-02',
+    bucket: 'pending',
+    action: 'behavioural',
+    durationMinutes: null,
+    amountCents: 0,
+    createdAt: '2026-07-02T18:00:00-04:00',
+  },
+];
+
+export const seededIncentiveTotalsCents = seededIncentives.reduce(
+  (acc, entry) => {
+    acc[entry.bucket] += entry.amountCents;
+    return acc;
+  },
+  { earned: 0, pending: 0, paid: 0 } as Record<LedgerBucket, number>,
+);
