@@ -1,17 +1,33 @@
-// Phase 0 placeholder. The classes here are the smoke-test canaries for the
-// tailwind config — if `bg-brand`, `text-accent`, and `text-ink` render, the
-// DESIGN §4 tokens compiled through. Phase 1 replaces the whole body with
-// PhoneFrame + router.
+import { Outlet } from 'react-router-dom';
+import { PhoneFrame } from './components/PhoneFrame';
+import { BottomTabBar } from './components/BottomTabBar';
+import { AppStateProvider } from './state/appState';
+import { NotificationBanner } from './components/NotificationBanner';
+
+// App is the layout route (see src/router.tsx). Every screen renders inside
+// PhoneFrame + BottomTabBar; the screen itself owns its TopNavBar so Home can
+// swap the title for the logo and other screens can vary the back chevron /
+// right icon (DESIGN §1 pattern #1).
+//
+// Phase 2 adds two responsibilities to this layout:
+//  1. AppStateProvider — shared context + localStorage-persisted state for
+//     opt-out, participation, curtailment outcomes, pending incentives.
+//     Wraps <Outlet /> so every screen has access via useAppState().
+//  2. NotificationBanner — the ephemeral push-simulation banner (DESIGN §3
+//     component #7). Mounted here so it can slide in over any screen without
+//     each screen having to opt in.
+//
+// PhoneFrame variant is currently locked to 'ios'. Phase 4 flips a toggle above
+// the frame so Ana can switch between iPhone / Pixel / side-by-side during the
+// walkthrough (DESIGN §6). Deliberately not exposed as a URL param yet.
 export default function App() {
   return (
-    <div className="min-h-screen bg-brand flex items-center justify-center font-sans">
-      <div className="bg-surface rounded-lg shadow-sm p-8 max-w-sm text-center">
-        <h1 className="text-2xl font-bold text-ink">Hello Toronto Hydro</h1>
-        <p className="text-accent mt-2 font-semibold">
-          EVLM Customer Mobile App
-        </p>
-        <p className="text-ink-muted text-sm mt-4">Phase 0 scaffold — ready.</p>
-      </div>
-    </div>
+    <PhoneFrame variant="ios">
+      <AppStateProvider>
+        <Outlet />
+        <NotificationBanner />
+        <BottomTabBar />
+      </AppStateProvider>
+    </PhoneFrame>
   );
 }
